@@ -10,6 +10,10 @@ Here is a bunch of things you need to do to configure or install before we can s
 
 - [Download and install an Eclipse IDE to compile our Java program.](https://eclipse.org/downloads/)
 
+- For the server instance to accept incoming traffic, you need to configure security group associated with this instance from AWS console. You need to add HTTP protocol on port 80 and allow any source.
+
+- Go to the Control Panel -> System and Security -> Windows Firewall, and turn of the Firewall on Guest and public networks. Otherwise its still going to block any incoming traffic.
+
 ## Web Server Software
 
 We use Apache HTTP Server to serve our website. Installing Apache HTTP Server can be a little bit complex. Following instructions provides a viable solution.
@@ -18,6 +22,7 @@ First checkout this page about [Using Apache HTTP Server on Microsoft Windows](h
 
 From the Apache Haus download page, we download Apache 2.4.18 x64. Unzip the downloaded folder, follow the instructions provided in the readme file. There is one caveat: be sure to install the required [Visual C++ 2012 x64 Redistributable Package](https://www.microsoft.com/en-us/download/details.aspx?id=30679). Otherwise the Apache Server cannot start. The instructions provided in the readme are quite straightforward, You should be able to get Apache running successfully.
 
+At this time if you visit the public IP or public DNS of your instance, you should be able to see Apache Haus home page.
 ## Deploy the Code
 Get the source code from this Github repo. Generally you can download through https link from the repo. The files contained in the source code folder are:
 
