@@ -14,8 +14,10 @@ Here is a bunch of things you need to do to configure or install before we can s
 
 - Go to the Control Panel -> System and Security -> Windows Firewall, and turn of the Firewall on Guest and public networks. Otherwise its still going to block any incoming traffic.
 
-- [Download and install Python 2](https://www.python.org/downloads/). Remember to add python to the environment variable for Windows. Go to Control Panel -> System and Security -> System -> Advanced system settings -> Environment Variables, append the path of your python installation for example C:\Python27 to the Path variable. It should look something like:
-`C:\ProgramData\Oracle\Java\javapath;%SystemRoot%\system32;%SystemRoot%;%SystemRoot%\System32\Wbem;%SYSTEMROOT%\System32\WindowsPowerShell\v1.0\;C:\Program Files\Amazon\cfn-bootstrap\;C:\Python27\`
+- [Download and install Python 2](https://www.python.org/downloads/). Remember to add python to the environment variable for Windows. Go to Control Panel -> System and Security -> System -> Advanced system settings -> Environment Variables, append the path of your python installation for example C:\Python27 to the Path variable. Include the scripts folder as well. It will include some programs such as pip which is useful later. It should look something like:
+`C:\ProgramData\Oracle\Java\javapath;%SystemRoot%\system32;%SystemRoot%;%SystemRoot%\System32\Wbem;%SYSTEMROOT%\System32\WindowsPowerShell\v1.0\;C:\Program Files\Amazon\cfn-bootstrap\;C:\Python27\;C:\Python27\Scripts\`
+
+- Install .NET Framework 3.5 features. Open Server Manager, add rules and features for this server. In Add Roles and Features Wizard navigate to Features section on the left panel and check .NET Framework 3.5(includes .NET 2.0 and 3.0). This is useful for later installations.
 
 ## Web Server Software
 
@@ -30,7 +32,30 @@ At this time if you visit the public IP or public DNS of your instance, you shou
 ## Matplotlib
 We use Matplotlib to plot some of the graphs. Matplotlib is a python 2D plotting library which produces publication quality figures in a variety of hardcopy formats and interactive environments across platforms. Installing it is a big deal for us but the process is also complicated for Windows platform. Here is a viable solution for our EC2 instance.
 
-Before installation, you may want to checkout the [installing page](http://matplotlib.org/users/installing.html).
+Before installation, you may want to checkout the [installing page](http://matplotlib.org/users/installing.html) first. As instructions indicates, a bunch of other software must be installed first.
+
+##### Install Setuptools
+Checkout the installation guide for [setuptools](https://pypi.python.org/pypi/setuptools/#windows-powershell-3-or-later). Download the [ez_setup.py](https://bootstrap.pypa.io/ez_setup.py) script and run it by python.
+##### Install Numpy
+Issue following command from prompt:
+`pip install numpy`.
+It should work out if you have configured environment correctly.
+##### Install Python-dateutil
+Visit the [installation page](https://pypi.python.org/pypi/python-dateutil/), download python wheel file. From the command prompt navigate to the folder containing that file, then type the following command:
+`pip install python_dateutil-2.4.2-py2.py3-none-any.whl`
+##### Install Pytz
+Visit the [installation page](https://pypi.python.org/pypi/pytz), download python wheel pytz-2015.7-py2.py3-none-any.whl. From the command prompt type the following command:
+`pip install pytz-2015.7-py2.py3-none-any.whl`
+##### Install Pyparsing
+Visit the [installation page](https://pypi.python.org/pypi/pyparsing/2.0.7) and download python wheel pyparsing-2.0.7-py2.py3-none-any.whl. From the command prompt issue the command:
+`pip install pyparsing-2.0.7-py2.py3-none-any.whl`
+##### Install Cycler
+Visit the [installation page](https://pypi.python.org/pypi/Cycler) and download python wheel cycler-0.9.0-py2.py3-none-any.whl then issue the command from the prompt:
+`pip install cycler-0.9.0-py2.py3-none-any.whl`
+##### Install Matplotlib
+Finally we can install matplotlib. Just issue the command from the prompt:`pip install matplotlib`.
+
+## Matlib Runtime
 
 ## Compile and Deploy
 Get the source code from this Github repo. Generally you can download through https link from the repo. The files contained in the source code folder are:
@@ -53,6 +78,6 @@ Get the source code from this Github repo. Generally you can download through ht
 
 Copy the **content** of web folder to Apache htdocs folder.
 
-On your desktop, create folder motoData, which is used to save simulation data each time the program starts. Create folder motoPlot, which is used to save plots based on simulation data.
+On your desktop, create folder **motoData**, which is used to save simulation data each time the program starts. Create folder **motoPlot**, which is used to save plots based on simulation data. Create folder **motoDemo**, copy the python folder from source code into this folder. This folder is used for a bunch of python scripts for plotting and sending email, as well as the jar file for the entire program.
 
-Open eclipse, start a new Java project, copy the **folder** boot, client, javaEmail, javaPlot, server, simulation, utility to the src folder of the newly created project. Refresh the project in Eclipse and it should be able to compile.
+Open Eclipse, start a new Java project, copy the **folder** boot, client, javaEmail, javaPlot, server, simulation, utility to the src folder of the newly created project. Refresh the project in Eclipse and it should be able to compile.
