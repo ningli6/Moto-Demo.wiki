@@ -21,13 +21,9 @@ Here is a bunch of things you need to do to configure or install before we can s
 
 ## Web Server Software
 
-We use Apache HTTP Server to serve our website. Installing Apache HTTP Server can be a little bit complex. Following instructions provides a viable solution.
+We use Apache HTTP Server to serve our website. Installing Apache HTTP Server and corresponding PHP can be extremely troublesome. The Apache HTTP Server Project itself does not provide binary releases of software, we will download a complied binary, besides that we have to install a PHP that is compatible to the Apache and operating system.
 
-First checkout this page about [Using Apache HTTP Server on Microsoft Windows](https://httpd.apache.org/docs/2.2/platform/windows.html), which provides links of the binary package from numerous binary distributions. As the page indicates, the Apache HTTP Server Project itself does not provide binary releases of software, we will download a complied binary from [Apache Haus](http://www.apachehaus.com/cgi-bin/download.plx).
-
-From the Apache Haus download page, we download Apache 2.4.18 x64. Unzip the downloaded folder, follow the instructions provided in the readme file. There is one caveat: be sure to install the required [Visual C++ 2012 x64 Redistributable Package](https://www.microsoft.com/en-us/download/details.aspx?id=30679). Otherwise the Apache Server cannot start. The instructions provided in the readme are quite straightforward, You should be able to get Apache running successfully.
-
-At this time if you visit the public IP or public DNS of your instance, you should be able to see Apache Haus home page.
+The easiest solution here seems to be XAMPP. XAMPP is a completely free, easy to install Apache distribution containing MariaDB, PHP, and Perl. The XAMPP open source package has been set up to be incredibly easy to install and to use. Download the installer from [XAMPP home page](https://www.apachefriends.org/index.html). After installation you should have Apache as well as PHP ready. At this time if you visit the public IP or public DNS of your instance, you should be able to see XAMPP welcome page. Keep in mind that this time all the web files go to `X:\xampp\htdocs`. We will change the content of this folder with our files.
 
 ## Matplotlib
 We use Matplotlib to plot some of the graphs. Matplotlib is a python 2D plotting library which produces publication quality figures in a variety of hardcopy formats and interactive environments across platforms. Installing it is a big deal for us but the process is also complicated for Windows platform. Here is a viable solution for our EC2 instance.
@@ -88,3 +84,5 @@ On your desktop, create folder **motoData**, which is used to save simulation da
 folder, which is used to handle plots with MATLAB, by now you should have four folders on your Desktop.
 
 Open Eclipse, start a new Java project, copy the **folder** boot, client, javaEmail, javaPlot, server, simulation, utility to the src folder of the newly created project. Refresh the project in Eclipse and it should be able to compile. Export the project as a JAR file, to `C:\Users\Administrator\Desktop\motoDemo\launch.jar`, and select Boot as the Main class.
+
+The entire application should be ready now.
