@@ -37,7 +37,7 @@ Before installation, you may want to checkout the [installing page](http://matpl
 ##### Install Setuptools
 Checkout the installation guide for [setuptools](https://pypi.python.org/pypi/setuptools/#windows-powershell-3-or-later). Download the [ez_setup.py](https://bootstrap.pypa.io/ez_setup.py) script and run it by python.
 ##### Install Numpy
-Issue following command from prompt:
+First download [Microsoft Visual C++ Complier for Python 2.7](https://www.microsoft.com/en-us/download/confirmation.aspx?id=44266). Then issue the following command from prompt:
 `pip install numpy`.
 It should work out if you have configured environment correctly.
 ##### Install Python-dateutil
@@ -56,6 +56,12 @@ Visit the [installation page](https://pypi.python.org/pypi/Cycler) and download 
 Finally we can install matplotlib. Just issue the command from the prompt:`pip install matplotlib`.
 
 ## Matlib Runtime
+
+The MATLAB Runtime is a standalone set of shared libraries that enables the execution of compiled MATLAB applications or components on computers that do not have MATLAB installed. Some of our plotting features use MATLAB code. However invoking MATLAB each time for plotting is way too expensive. So we export our MATLAB code as a Java package and integrate with our Java program. The package can be called from our Java code then and execute with MATLAB Runtime which is a lot faster than invoking a MATLAB program.
+
+To install MATLAB Runtime, go to this [MATLAB Runtime download page](http://www.mathworks.com/products/compiler/mcr/index.html?s_tid=gn_loc_drop). Download R2014a (8.3) version for 64-bit Windows. Install it to the default location.
+
+Now in terms of the actual Java package, although you can certainly export the MATLAB code from MATLAB complier following guidance from Mathworks, the integrating process can be tricky. Here we provide compiled binary for the entire package so you don't have to start from scratch. It works with R2014a (8.3) runtime. All you need to do is to download the file, unzip it and put it on your Desktop as well. Make sure the folder goes by the name **plotMap** because our program relays on these paths. [Click here to download](https://drive.google.com/file/d/0Bya2OexmfkkDWnM3UGFRUmdROEU/view?usp=sharing).
 
 ## Compile and Deploy
 Get the source code from this Github repo. Generally you can download through https link from the repo. The files contained in the source code folder are:
@@ -78,6 +84,7 @@ Get the source code from this Github repo. Generally you can download through ht
 
 Copy the **content** of web folder to Apache htdocs folder.
 
-On your desktop, create folder **motoData**, which is used to save simulation data each time the program starts. Create folder **motoPlot**, which is used to save plots based on simulation data. Create folder **motoDemo**, copy the python folder from source code into this folder. This folder is used for a bunch of python scripts for plotting and sending email, as well as the jar file for the entire program.
+On your desktop, create folder **motoData**, which is used to save simulation data each time the program starts. Create folder **motoPlot**, which is used to save plots based on simulation data. Create folder **motoDemo**, copy the python folder from source code into this folder. This folder is used for a bunch of python scripts for plotting and sending email, as well as the jar file for the entire program. With the plotMap
+folder, which is used to handle plots with MATLAB, by now you should have four folders on your Desktop.
 
-Open Eclipse, start a new Java project, copy the **folder** boot, client, javaEmail, javaPlot, server, simulation, utility to the src folder of the newly created project. Refresh the project in Eclipse and it should be able to compile.
+Open Eclipse, start a new Java project, copy the **folder** boot, client, javaEmail, javaPlot, server, simulation, utility to the src folder of the newly created project. Refresh the project in Eclipse and it should be able to compile. Export the project as a JAR file, to `C:\Users\Administrator\Desktop\motoDemo\launch.jar`, and select Boot as the Main class.
